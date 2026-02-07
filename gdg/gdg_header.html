@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Member Details</title>
+  <style>
+    .hidden { display: none; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .member-card {
+      border: 1px solid #799adc;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      background: #5b80a6;
+    }
+
+    body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #99cadd 0%, #e8e9e9 100%);
+  background-attachment: fixed; 
+  color: #333;
+}
+
+    .search-layer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: end;
+    }
+    .search-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-weight: 600; }
+    select, input {
+      padding: 8px 10px;
+      border: 1px solid #5d708c;
+      border-radius: 6px;
+      background: hsl(209, 42%, 61%);
+    }
+    .site-header, .site-footer { padding: 16px 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+    .back-button { display: inline-block; 
+      padding: 10px 18px; 
+      background-color: #397be4;  
+      color: #fff; 
+      text-decoration: none; 
+      border-radius: 6px; 
+      font-weight: 600; 
+      transition: background-color 0.3s ease, transform 0.2s ease; 
+    }
+
+    .back-button:hover { background-color: #2563eb;
+      transform: translateY(-2px);
+      }
+
+      .back-button:active { background-color: #1e40af;
+        transform: translateY(0); 
+      }
+
+  .member-card {
+  border: none;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a5c0e4 0%, #ebedee 100%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+.member-card[data-state="UP"] {
+  background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+}
+
+.member-card[data-state="Bihar"] {
+  background: linear-gradient(135deg, #fff3e0, #fce4ec);
+}
+
+.member-card[data-state="Delhi"] {
+  background: linear-gradient(135deg, #e8eaf6, #f3e5f5);
+}
+
+.member-card[data-state="Maharashtra"] {
+  background: linear-gradient(135deg, #f1f8e9, #e3f2fd);
+}
+
+.member-card[data-state="Kerala"] {
+  background: linear-gradient(135deg, #fff3e0, #fce4ec);
+}
+
+.member-card[data-state="Tamil Nadu"] {
+  background: linear-gradient(135deg, #e8eaf6, #f3e5f5);
+}
+
+.member-card[data-state="West Bengal"] {
+  background: linear-gradient(135deg, #f1f8e9, #e3f2fd);
+}
+
+.search-group select,
+.search-group input {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fdfbfb, #e6ebf5);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.search-group select:focus,
+.search-group input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.3); 
+}
+
+.search-group select:hover,
+.search-group input:hover {
+  background: linear-gradient(135deg, #a5b6e2, #e6ebf5);
+  transform: translateY(-2px);
+}
+
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Member Details</h1>
+      <p class="subtitle">Confidential information for registered members</p>
+      <nav class="nav">
+        <a href="gdg_html.html"  class ="back-button">← Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h2>Member Information</h2>
+
+      
+      <div class="search-layer">
+        <div class="search-group">
+          <label for="stateSelect">Select state</label>
+          <select id="stateSelect" onchange="updatePlaces(); filterMembers()">
+            <option value="All">All</option>
+            <option value="UP">Uttar Pradesh</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Rajasthan">Rajasthan</option>
+          </select>
+        </div>
+
+        <div class="search-group">
+          <label for="placeSelect">Select place (district)</label>
+          <select id="placeSelect" onchange="filterMembers()">
+            <option value="All">All</option>
+          </select>
+        </div>
+
+        <div class="search-group">
+          <label for="nameSearch">Search by name (type)</label>
+          <input type="text" id="nameSearch" placeholder="Enter member name..." onkeyup="filterMembers()" />
+        </div>
+      </div>
+
+  
+      <div id="membersList">
+ 
+        <div class="member-card" data-state="UP" data-place="Gorakhpur">
+          <p><strong>Name:</strong> Ananya Sharma</p>
+          <p><strong>Contact:</strong> +91 8471047639</p>
+          <p><strong>Address:</strong> Civil Lines, Gorakhpur, UP</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> SBI</p>
+          <p><strong>SHG Region:</strong> Gorakhpur Rural</p>
+        </div>
+        <div class="member-card" data-state="UP" data-place="Rampur">
+          <p><strong>Name:</strong> Rajesh Kumar</p>
+          <p><strong>Contact:</strong> +91 9123456789</p>
+          <p><strong>Address:</strong> Village Rampur, Gorakhpur</p>
+          <p><strong>Loan Approved:</strong> Pending ⏳</p>
+          <p><strong>Bank Account:</strong> PNB</p>
+          <p><strong>SHG Region:</strong> Gorakhpur Urban</p>
+        </div>
+        <div class="member-card" data-state="UP" data-place="Lucknow">
+          <p><strong>Name:</strong> Priya Verma</p>
+          <p><strong>Contact:</strong> +91 9988776655</p>
+          <p><strong>Address:</strong> Hazratganj, Lucknow</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> HDFC</p>
+          <p><strong>SHG Region:</strong> Lucknow Urban</p>
+        </div>
+
+        
+        <div class="member-card" data-state="Bihar" data-place="Patna">
+          <p><strong>Name:</strong> Sita Devi</p>
+          <p><strong>Contact:</strong> +91 9988776655</p>
+          <p><strong>Address:</strong> Patna, Bihar</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> Bank of Baroda</p>
+          <p><strong>SHG Region:</strong> Patna Rural</p>
+        </div>
+        <div class="member-card" data-state="Bihar" data-place="Gaya">
+          <p><strong>Name:</strong> Manoj Singh</p>
+          <p><strong>Contact:</strong> +91 8899001122</p>
+          <p><strong>Address:</strong> Gaya, Bihar</p>
+          <p><strong>Loan Approved:</strong> No ❌</p>
+          <p><strong>Bank Account:</strong> Axis Bank</p>
+          <p><strong>SHG Region:</strong> Gaya Urban</p>
+        </div>
+        <div class="member-card" data-state="Bihar" data-place="Bhagalpur">
+          <p><strong>Name:</strong> Rupa Kumari</p>
+          <p><strong>Contact:</strong> +91 9811122233</p>
+          <p><strong>Address:</strong> Bhagalpur, Bihar</p>
+          <p><strong>Loan Approved:</strong> Pending ⏳</p>
+          <p><strong>Bank Account:</strong> UCO Bank</p>
+          <p><strong>SHG Region:</strong> Bhagalpur Rural</p>
+        </div>
+
+      
+        <div class="member-card" data-state="Delhi" data-place="Connaught Place">
+          <p><strong>Name:</strong> Arjun Mehta</p>
+          <p><strong>Contact:</strong> +91 8899001122</p>
+          <p><strong>Address:</strong> Connaught Place, Delhi</p>
+          <p><strong>Loan Approved:</strong> No ❌</p>
+          <p><strong>Bank Account:</strong> ICICI Bank</p>
+          <p><strong>SHG Region:</strong> Delhi Urban</p>
+        </div>
+        <div class="member-card" data-state="Delhi" data-place="Dwarka">
+          <p><strong>Name:</strong> Neha Kapoor</p>
+          <p><strong>Contact:</strong> +91 7766554433</p>
+          <p><strong>Address:</strong> Dwarka, Delhi</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> SBI</p>
+          <p><strong>SHG Region:</strong> Delhi Rural</p>
+        </div>
+
+       
+        <div class="member-card" data-state="Maharashtra" data-place="Mumbai">
+          <p><strong>Name:</strong> Rohit Patil</p>
+          <p><strong>Contact:</strong> +91 9988771122</p>
+          <p><strong>Address:</strong> Andheri, Mumbai</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> Kotak</p>
+          <p><strong>SHG Region:</strong> Mumbai Urban</p>
+        </div>
+        <div class="member-card" data-state="Maharashtra" data-place="Pune">
+          <p><strong>Name:</strong> Sneha Joshi</p>
+          <p><strong>Contact:</strong> +91 8877665544</p>
+          <p><strong>Address:</strong> Shivaji Nagar, Pune</p>
+          <p><strong>Loan Approved:</strong> Pending ⏳</p>
+          <p><strong>Bank Account:</strong> HDFC</p>
+          <p><strong>SHG Region:</strong> Pune Rural</p>
+        </div>
+
+      
+        <div class="member-card" data-state="Tamil Nadu" data-place="Chennai">
+          <p><strong>Name:</strong> Lakshmi Iyer</p>
+          <p><strong>Contact:</strong> +91 7766558899</p>
+          <p><strong>Address:</strong> T Nagar, Chennai</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> Indian Bank</p>
+          <p><strong>SHG Region:</strong> Chennai Urban</p>
+        </div>
+        <div class="member-card" data-state="Tamil Nadu" data-place="Madurai">
+          <p><strong>Name:</strong> Karthik Raja</p>
+          <p><strong>Contact:</strong> +91 6655443322</p>
+          <p><strong>Address:</strong> Madurai</p>
+          <p><strong>Loan Approved:</strong> No ❌</p>
+          <p><strong>Bank Account:</strong> Canara Bank</p>
+          <p><strong>SHG Region:</strong> Madurai Rural</p>
+        </div>
+
+      
+        <div class="member-card" data-state="West Bengal" data-place="Kolkata">
+          <p><strong>Name:</strong> Aniket Chatterjee</p>
+          <p><strong>Contact:</strong> +91 9007008009</p>
+          <p><strong>Address:</strong> Salt Lake, Kolkata</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> SBI</p>
+          <p><strong>SHG Region:</strong> Kolkata Urban</p>
+        </div>
+        <div class="member-card" data-state="West Bengal" data-place="Howrah">
+          <p><strong>Name:</strong> Rima Sen</p>
+          <p><strong>Contact:</strong> +91 9311223344</p>
+          <p><strong>Address:</strong> Shibpur, Howrah</p>
+          <p><strong>Loan Approved:</strong> Pending ⏳</p>
+          <p><strong>Bank Account:</strong> Bandhan Bank</p>
+          <p><strong>SHG Region:</strong> Howrah Rural</p>
+        </div>
+
+       
+        <div class="member-card" data-state="Punjab" data-place="Amritsar">
+          <p><strong>Name:</strong> Harpreet Kaur</p>
+          <p><strong>Contact:</strong> +91 9500012345</p>
+          <p><strong>Address:</strong> Amritsar</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> PNB</p>
+          <p><strong>SHG Region:</strong> Amritsar Urban</p>
+        </div>
+        <div class="member-card" data-state="Punjab" data-place="Ludhiana">
+          <p><strong>Name:</strong> Gurpreet Singh</p>
+          <p><strong>Contact:</strong> +91 9488811223</p>
+          <p><strong>Address:</strong> Ludhiana</p>
+          <p><strong>Loan Approved:</strong> No ❌</p>
+          <p><strong>Bank Account:</strong> SBI</p>
+          <p><strong>SHG Region:</strong> Ludhiana Rural</p>
+        </div>
+
+   
+        <div class="member-card" data-state="Kerala" data-place="Kochi">
+          <p><strong>Name:</strong> Aisha Nair</p>
+          <p><strong>Contact:</strong> +91 9447012345</p>
+          <p><strong>Address:</strong> Kochi</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> Federal Bank</p>
+          <p><strong>SHG Region:</strong> Kochi Urban</p>
+        </div>
+        <div class="member-card" data-state="Kerala" data-place="Thiruvananthapuram">
+          <p><strong>Name:</strong> Vishnu Pillai</p>
+          <p><strong>Contact:</strong> +91 9495111122</p>
+          <p><strong>Address:</strong> Thiruvananthapuram</p>
+          <p><strong>Loan Approved:</strong> Pending ⏳</p>
+          <p><strong>Bank Account:</strong> South Indian Bank</p>
+          <p><strong>SHG Region:</strong> TVM Rural</p>
+        </div>
+
+      
+        <div class="member-card" data-state="Rajasthan" data-place="Jaipur">
+          <p><strong>Name:</strong> Meera Rathore</p>
+          <p><strong>Contact:</strong> +91 9797010101</p>
+          <p><strong>Address:</strong> Jaipur</p>
+          <p><strong>Loan Approved:</strong> Yes ✅</p>
+          <p><strong>Bank Account:</strong> Bank of Baroda</p>
+          <p><strong>SHG Region:</strong> Jaipur Urban</p>
+        </div>
+        <div class="member-card" data-state="Rajasthan" data-place="Udaipur">
+          <p><strong>Name:</strong> Devendra Singh</p>
+          <p><strong>Contact:</strong> +91 9818811122</p>
+          <p><strong>Address:</strong> Udaipur</p>
+          <p><strong>Loan Approved:</strong> No ❌</p>
+          <p><strong>Bank Account:</strong> HDFC</p>
+          <p><strong>SHG Region:</strong> Udaipur Rural</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Self-Help Groups</p>
+    </div>
+  </footer>
+
+  <script>
+    
+    function normalize(str) {
+      return str.toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+   
+    function updatePlaces() {
+      const state = document.getElementById("stateSelect").value;
+      const placeSelect = document.getElementById("placeSelect");
+      const members = document.querySelectorAll(".member-card");
+      const places = new Set();
+
+      members.forEach(member => {
+        const memberState = member.getAttribute("data-state");
+        const memberPlace = member.getAttribute("data-place");
+        if (state === "All" || memberState === state) {
+          places.add(memberPlace);
+        }
+      });
+
+      placeSelect.innerHTML = "<option value='All'>All</option>";
+      Array.from(places).sort().forEach(place => {
+        const opt = document.createElement("option");
+        opt.value = place;
+        opt.textContent = place;
+        placeSelect.appendChild(opt);
+      });
+    }
+
+    
+    function filterMembers() {
+      const state = document.getElementById("stateSelect").value;
+      const place = document.getElementById("placeSelect").value;
+      const nameInputVal = normalize(document.getElementById("nameSearch").value);
+
+      const members = document.querySelectorAll(".member-card");
+
+      members.forEach(member => {
+        const memberState = member.getAttribute("data-state");
+        const memberPlace = member.getAttribute("data-place");
+
+        const nameLine = Array.from(member.querySelectorAll("p"))
+                              .find(p => p.textContent.includes("Name:"));
+        let nameText = "";
+        if (nameLine) {
+          
+          const raw = nameLine.textContent.split("Name:")[1] || "";
+          nameText = normalize(raw);
+        }
+
+        
+        const nameIsActive = nameInputVal.length > 0;
+        const matchesName = !nameIsActive || nameText.includes(nameInputVal);
+
+        const matchesState = nameIsActive ? true : (state === "All" || memberState === state);
+        const matchesPlace = nameIsActive ? true : (place === "All" || memberPlace === place);
+
+        const show = matchesName && matchesState && matchesPlace;
+        member.classList.toggle("hidden", !show);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updatePlaces();
+      filterMembers();
+      document.getElementById("year").textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

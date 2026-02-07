@@ -1,0 +1,176 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #b1e7fd;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.search-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.search-container input {
+  padding: 10px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.search-container button {
+  padding: 10px 15px;
+  margin-left: 5px;
+  background-color: #2c3e50;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-container button:hover {
+  background-color: #f1f3f5;
+}
+
+table {
+  width: 90%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: #c3c5c7;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #2c3e50;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+#requestPanel {
+  display: none;
+  width: 85%;
+  margin: 25px auto;
+  padding: 20px;
+  background: #eaf4ff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#requestPanel h3 {
+  margin-top: 0;
+  color: #357ab8;
+}
+
+#requestList li {
+  background: #76a3d0;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #dceefb;
+  text-align: left;
+}
+.footer {
+  text-align: center;
+  padding: 15px;
+  background: #3c72af;
+  color: white;
+  margin-top: 30px;
+}
+
+
+.home-button-container {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #1e73a1;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.home-btn:hover {
+  background-color: #2a6a5a;
+}
+
+
+.volunteer-button-container {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.volunteer-btn {
+  background-color: #1e73a1;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.volunteer-btn:hover {
+  background-color: #175e27;
+}
+
+
+
+button {
+  background-color: #79b7f9;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+button:hover {
+  background-color: #dde8f1;
+  transform: scale(1.05);
+}
+
+
+#shgTable button {
+  background-color: #38506b;
+  font-weight: bold;
+}
+
+#shgTable button:hover {
+  background-color: #8db0dc;
+}
+
+
+#requestPanel button {
+  margin-top: 15px;
+  background-color: #4887b7;
+  font-weight: bold;
+}
+
+#requestPanel button:hover {
+  background-color: #6c8dc1;
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Volunteer Directory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #d1bbbb 0%, #054768 100%);
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+      background: #043063;
+      color: rgb(164, 167, 182);
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 25px;
+      background: rgb(116, 132, 157);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-in;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #555a5f;
+    }
+    select, button, input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #5e5858;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: #4a5158;
+      outline: none;
+      box-shadow: 0 0 6px rgba(0,123,255,0.4);
+    }
+    button {
+      background-color: #5a718a;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #0056b3;
+      transform: scale(1.02);
+    }
+    ul {
+      margin-top: 20px;
+      padding-left: 0;
+      list-style: none;
+    }
+    li {
+      background: #dddedf;
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+    li:hover {
+      background: #e9ecef;
+    }
+    .inline-btn {
+      width: auto;
+      margin-left: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+    #updatePanel, #viewPanel, #requestPanel {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: slideUp 0.5s ease-in;
+    }
+    #updatePanel { background: #b7bfc6; }
+    #viewPanel { background: #d5dbd5; }
+    #requestPanel { background: #c9d6e3; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1> Volunteer Directory</h1>
+  <div class="container">
+   
+    <label for="stateSelect">Select State:</label>
+    <select id="stateSelect" onchange="loadDistricts()">
+      <option value="">--Choose State--</option>
+      <option value="Uttar Pradesh">Uttar Pradesh</option>
+      <option value="Bihar">Bihar</option>
+      <option value="Maharashtra">Maharashtra</option>
+      <option value="Kerala">Kerala</option>
+    </select>
+
+    
+    <label for="districtSelect">Select District:</label>
+    <select id="districtSelect">
+      <option value="">--Choose District--</option>
+    </select>
+
+    
+    <button onclick="showVolunteer()">Show Volunteer</button>
+
+    
+    <div id="volunteerOutput">
+      <h3>Volunteer:</h3>
+      <ul id="volunteerList">
+        <li class="muted">No district selected yet.</li>
+      </ul>
+    </div>
+
+    <button onclick="goBack()">Return</button>
+
+   
+    <div id="updatePanel">
+      <h3> Update District Info</h3>
+      <div id="passwordSection">
+        <label for="passwordInput">Enter Password:</label>
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <button onclick="checkPassword()">Unlock</button>
+      </div>
+
+      <div id="updateForm" style="display:none;">
+        <label for="meetingPlace">Meeting Place:</label>
+        <input type="text" id="meetingPlace" placeholder="Enter meeting location">
+
+        <label for="fundsInput">Total Funds (₹):</label>
+        <input type="number" id="fundsInput" placeholder="Enter funds amount">
+
+        <button onclick="applyChanges()">Apply Changes</button>
+      </div>
+    </div>
+
+    
+    <div id="viewPanel">
+      <h3> District Details</h3>
+      <p><strong>Meeting Place:</strong> <span id="viewMeeting">—</span></p>
+      <p><strong>Total Funds:</strong> ₹<span id="viewFunds">—</span></p>
+    </div>
+
+    
+    <div id="requestPanel">
+      <h3> Request Funds</h3>
+      <p>Submit your request to SHG heads:</p>
+      <label for="requestAmount">Amount Needed (₹):</label>
+      <input type="number" id="requestAmount" placeholder="Enter amount">
+
+      <label for="requestReason">Reason:</label>
+      <textarea id="requestReason" placeholder="Enter reason for request"></textarea>
+
+      <button onclick="submitRequest()">Submit Request</button>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+  "Uttar Pradesh": {
+    "Gorakhpur": { volunteer: "Amit Singh", meeting: "", funds: 0 },
+    "Lucknow": { volunteer: "Neha Sharma", meeting: "", funds: 0 },
+    "Varanasi": { volunteer: "Ravi Mishra", meeting: "", funds: 0 }
+  },
+  "Bihar": {
+    "Patna": { volunteer: "Kiran Das", meeting: "", funds: 0 },
+    "Gaya": { volunteer: "Anita Kumari", meeting: "", funds: 0 }
+  },
+  "Maharashtra": {
+    "Mumbai": { volunteer: "Sameer Khan", meeting: "", funds: 0 },
+    "Pune": { volunteer: "Rahul Patil", meeting: "", funds: 0 }
+  },
+  "Kerala": {
+    "Kochi": { volunteer: "Faisal P.", meeting: "", funds: 0 },
+    "Thiruvananthapuram": { volunteer: "Vijay Menon", meeting: "", funds: 0 }
+  }
+};
+
+let currentState = "";
+let currentDistrict = "";
+
+function loadDistricts() {
+  const state = document.getElementById("stateSelect").value;
+  const districtSelect = document.getElementById("districtSelect");
+  districtSelect.innerHTML = '<option value="">--Choose District--</option>';
+  if (state && data[state]) {
+    Object.keys(data[state]).forEach(district => {
+      const opt = document.createElement("option");
+      opt.value = district;
+      opt.textContent = district;
+      districtSelect.appendChild(opt);
+    });
+  }
+}
+
+function showVolunteer() {
+  currentState = document.getElementById("stateSelect").value;
+  currentDistrict = document.getElementById("districtSelect").value;
+  const volunteerList = document.getElementById("volunteerList");
+  volunteerList.innerHTML = "";
+
+  if (currentState && currentDistrict && data[currentState][currentDistrict]) {
+    const record = data[currentState][currentDistrict];
+    const li = document.createElement("li");
+    li.textContent = record.volunteer;
+
+    
+    const updateBtn = document.createElement("button");
+    updateBtn.textContent = "Update";
+    updateBtn.className = "inline-btn";
+    updateBtn.onclick = function() {
+      document.getElementById("updatePanel").style.display = "block";
+      document.getElementById("passwordSection").style.display = "block";
+      document.getElementById("updateForm").style.display = "none";
+    };
+
+    
+    const viewBtn = document.createElement("button");
+    viewBtn.textContent = "View";
+    viewBtn.className = "inline-btn";
+    viewBtn.onclick = function() {
+      const rec = data[currentState][currentDistrict];
+      document.getElementById("viewMeeting").textContent = rec.meeting || "Not set";
+      document.getElementById("viewFunds").textContent = rec.funds || "0";
+      document.getElementById("viewPanel").style.display = "block";
+    };
+
+   
+    const requestBtn = document.createElement("button");
+    requestBtn.textContent = "Request";
+    requestBtn.className = "inline-btn";
+    requestBtn.onclick = function() {
+      document.getElementById("requestPanel").style.display = "block";
+    };
+
+    li.appendChild(updateBtn);
+    li.appendChild(viewBtn);
+    li.appendChild(requestBtn);
+    volunteerList.appendChild(li);
+  } else {
+    volunteerList.innerHTML = '<li class="muted">Please select a state and district.</li>';
+  }
+}
+
+function checkPassword() {
+  const password = document.getElementById("passwordInput").value;
+  if (password === "123456789") {
+    document.getElementById("passwordSection").style.display = "none";
+    document.getElementById("updateForm").style.display = "block";
+  } else {
+    alert("Incorrect password!");
+  }
+}
+
+function applyChanges() {
+  const meeting = document.getElementById("meetingPlace").value;
+  const funds = document.getElementById("fundsInput").value;
+  if (currentState && currentDistrict) {
+    data[currentState][currentDistrict].meeting = meeting;
+    data[currentState][currentDistrict].funds = funds;
+    alert("Changes applied successfully!");
+    document.getElementById("viewMeeting").textContent = meeting || "Not set";
+    document.getElementById("viewFunds").textContent = funds || "0";
+  }
+}
+
+function submitRequest() {
+  const amount = document.getElementById("requestAmount").value;
+  const reason = document.getElementById("requestReason").value;
+  if (amount && reason) {
+    alert(`Request submitted!\nAmount: ₹${amount}\nReason: ${reason}`);
+    document.getElementById("requestAmount").value = "";
+    document.getElementById("requestReason").value = "";
+    document.getElementById("requestPanel").style.display = "none";
+  } else {
+    alert("Please fill out all fields before submitting.");
+  }
+}
+function goBack() { if (window.history.length > 1) { window.history.back(); } else { window.location.href = "gdg_heads.html";  
+
+ }
+}
+  </script>
+</body>
+</html>

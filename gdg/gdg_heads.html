@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SHG Heads Information</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <link rel="stylesheet" href="gdg_headcss.css">
+
+
+</head>
+<body>
+  <h1>SHG Heads Across Regions</h1>
+   <div class="home-button-container"> <a href="gdg_html.html" class="home-btn">← Return to Home Page</a> </div>
+
+
+   <div class="volunteer-button-container"> <button class="volunteer-btn" onclick="window.open('gdg_volunteer.html', '_blank')"> Volunteer</button> </div>
+
+
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search by region or head name...">
+    <button onclick="searchTable()">Search</button>
+    <button onclick="resetSearch()">Reset</button>
+  </div>
+
+ 
+  <table id="shgTable">
+    <tr>
+      <th>Region</th>
+      <th>Head Name</th>
+      <th>Funds (₹)</th>
+      <th>Total Members</th>
+      <th>Actions</th>
+    </tr>
+    <tr>
+      <td>Uttar Pradesh</td>
+      <td>Sita Devi</td>
+      <td>250000</td>
+      <td>120</td>
+      <td><button onclick="showRequests('Uttar Pradesh')">Request</button></td>
+    </tr>
+    <tr>
+      <td>Bihar</td>
+      <td>Ramesh Kumar</td>
+      <td>180000</td>
+      <td>95</td>
+      <td><button onclick="showRequests('Bihar')">Request</button></td>
+    </tr>
+    <tr>
+      <td>Maharashtra</td>
+      <td>Anita Sharma</td>
+      <td>300000</td>
+      <td>150</td>
+      <td><button onclick="showRequests('Maharashtra')">Request</button></td>
+    </tr>
+    <tr>
+      <td>Kerala</td>
+      <td>Mohammed Ali</td>
+      <td>220000</td>
+      <td>110</td>
+      <td><button onclick="showRequests('Kerala')">Request</button></td>
+    </tr>
+    <tr>
+      <td>Gujarat</td>
+      <td>Sunita Patel</td>
+      <td>270000</td>
+      <td>130</td>
+      <td><button onclick="showRequests('Gujarat')">Request</button></td>
+    </tr>
+    <tr>
+      <td>Punjab</td>
+      <td>Rajesh Singh</td>
+      <td>200000</td>
+      <td>85</td>
+      <td><button onclick="showRequests('Punjab')">Request</button></td>
+    </tr>
+    <tr>
+      <td>Tamil Nadu</td>
+      <td>Meena Kumari</td>
+      <td>310000</td>
+      <td>160</td>
+      <td><button onclick="showRequests('Tamil Nadu')">Request</button></td>
+    </tr>
+    <tr>
+      <td>West Bengal</td>
+      <td>Arjun Das</td>
+      <td>240000</td>
+      <td>100</td>
+      <td><button onclick="showRequests('West Bengal')">Request</button></td>
+    </tr>
+    <tr>
+      <td>Rajasthan</td>
+      <td>Kavita Joshi</td>
+      <td>260000</td>
+      <td>125</td>
+      <td><button onclick="showRequests('Rajasthan')">Request</button></td>
+    </tr>
+    <tr>
+      <td>Madhya Pradesh</td>
+      <td>Deepak Verma</td>
+      <td>230000</td>
+      <td>105</td>
+      <td><button onclick="showRequests('Madhya Pradesh')">Request</button></td>
+    </tr>
+  </table>
+
+  
+   <div id="requestPanel" style="display:none;">
+    <h3>Volunteer Requests</h3>
+    <ul id="requestList"></ul>
+    <button onclick="document.getElementById('requestPanel').style.display='none'">Close</button>
+  </div>
+
+  <div class="footer">
+    <p>Showing 10 SHG Heads from different regions</p>
+  </div>
+
+
+  <script src="gdg_headjs.js"></script>
+</body>
+</html>
+
